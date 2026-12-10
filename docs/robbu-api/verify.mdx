@@ -30,7 +30,7 @@ Para usar a API, você deve realizar uma requisição `POST` para o endpoint `/v
 
 ####  Base Url
 ```
-https://api.robbu.global/v1/verify
+https://api.verify.robbu.global/v1/verify
 ```
 ####  Autenticação
 Para acessar os endpoints da API da Robbu, você precisa autenticar suas requisições utilizando dois tipos de token:
@@ -91,7 +91,7 @@ URL: https://api.robbu.global/v1/login
 xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 </ParamField>
 
-<ParamField header="Authentication" type="string" placeholder="Bearer" required="true">
+<ParamField header="Authorization" type="string" placeholder="Bearer" required="true">
 Bearer TOKEN
 </ParamField>
 
@@ -106,7 +106,7 @@ Bearer TOKEN
 <CodeGroup>
 
 ```bash Curl
-curl --location 'https://api.robbu.global/v1/verify' \
+curl --location 'https://api.verify.robbu.global/v1/verify' \
 --header 'Content-Type: application/json' \
 --header 'PrivateToken: teste' \
 --header 'Authorization: Bearer TOKEN' \
@@ -127,7 +127,7 @@ curl --location 'https://api.robbu.global/v1/verify' \
 
 ```csharp C# HttpClient
 var client = new HttpClient();
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.robbu.global/v1/verify");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.verify.robbu.global/v1/verify");
 request.Headers.Add("PrivateToken", "teste");
 request.Headers.Add("Authorization", "Bearer TOKEN");
 var content = new StringContent("{\n    \"PhoneNumbers\": [\n        \"14128880043\",\n        \"56971332420\",\n        \"17077878069\",\n        \"18176475163\",\n        \"50431999232\",\n        \"51941700660\",\n        \"18057965469\",\n        \"18402846702\",\n        \"15097929172\"\n    ]\n}\n", null, "application/json");
@@ -162,7 +162,7 @@ xhr.addEventListener("readystatechange", function() {
   }
 });
 
-xhr.open("POST", "https://api.robbu.global/v1/verify");
+xhr.open("POST", "https://api.verify.robbu.global/v1/verify");
 xhr.setRequestHeader("Content-Type", "application/json");
 xhr.setRequestHeader("PrivateToken", "teste");
 xhr.setRequestHeader("Authorization", "Bearer TOKEN");
@@ -235,7 +235,7 @@ xhr.send(data);
 | `200`           | Sucesso. A requisição foi processada corretamente.                                     |
 | `400`           | Erro no request. Verifique os parâmetros enviados na requisição.                      |
 | `401`           | Não autorizado. O token de autenticação é inválido ou está ausente.                   |
-| `403`           | Sem permissão. O cliente não possui autorização para acessar este recurso.            |
+| `403`           | Sem permissão. O usuário do token não tem o perfil Integração API, ou a conta não tem o Robbu Verify habilitado. |
 | `423`           | Não é permitido realizar chamadas simultâneas para este endpoint utilizando o mesmo PrivateToken.            |
 | `500`           | Erro interno. Entre em contato com o suporte.                    |
 
