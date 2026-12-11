@@ -10,7 +10,7 @@ Para utilizar o serviço, é necessário solicitar a habilitação junto à equi
 
 ## Integração
 
-Para usar a API, você deve realizar uma requisição `POST` para o endpoint `/verify`, enviando um **array de números de telefone** no corpo da requisição.
+Para usar a API, você deve realizar uma requisição `POST` para a Base Url, enviando um **array de números de telefone** no corpo da requisição.
 
 #### Regras para os números de telefone
 
@@ -30,8 +30,11 @@ Para usar a API, você deve realizar uma requisição `POST` para o endpoint `/v
 
 ####  Base Url
 ```
-https://api.verify.robbu.global/v1/verify
+https://api.verify.robbu.global/v1
 ```
+
+Quem está migrando do endereço antigo também pode usar `https://api.verify.robbu.global/v1/verify`, que continua aceito.
+
 ####  Autenticação
 Para acessar os endpoints da API da Robbu, você precisa autenticar suas requisições utilizando dois tipos de token:
 
@@ -106,7 +109,7 @@ Bearer TOKEN
 <CodeGroup>
 
 ```bash Curl
-curl --location 'https://api.verify.robbu.global/v1/verify' \
+curl --location 'https://api.verify.robbu.global/v1' \
 --header 'Content-Type: application/json' \
 --header 'PrivateToken: teste' \
 --header 'Authorization: Bearer TOKEN' \
@@ -127,7 +130,7 @@ curl --location 'https://api.verify.robbu.global/v1/verify' \
 
 ```csharp C# HttpClient
 var client = new HttpClient();
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.verify.robbu.global/v1/verify");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.verify.robbu.global/v1");
 request.Headers.Add("PrivateToken", "teste");
 request.Headers.Add("Authorization", "Bearer TOKEN");
 var content = new StringContent("{\n    \"PhoneNumbers\": [\n        \"14128880043\",\n        \"56971332420\",\n        \"17077878069\",\n        \"18176475163\",\n        \"50431999232\",\n        \"51941700660\",\n        \"18057965469\",\n        \"18402846702\",\n        \"15097929172\"\n    ]\n}\n", null, "application/json");
@@ -162,7 +165,7 @@ xhr.addEventListener("readystatechange", function() {
   }
 });
 
-xhr.open("POST", "https://api.verify.robbu.global/v1/verify");
+xhr.open("POST", "https://api.verify.robbu.global/v1");
 xhr.setRequestHeader("Content-Type", "application/json");
 xhr.setRequestHeader("PrivateToken", "teste");
 xhr.setRequestHeader("Authorization", "Bearer TOKEN");
